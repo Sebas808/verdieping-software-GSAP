@@ -88,8 +88,8 @@ if (!$planet) {
 
             </div>
 
-            <a href="index.php#planets" class="button">
-                Terug naar planeten
+            <a href="index.php#journey" class="button">
+                Terug naar zonnereis
             </a>
 
         </div>
