@@ -354,37 +354,30 @@ footer p {
 }
 
 /* =========================
-   SCROLL JOURNEY
+   INTERACTIVE SOLAR MISSION
 ========================= */
-
-.journey-section {
-    min-height: 280vh;
-    padding: 120px 8% 0;
-    position: relative;
-}
-
-.journey-inner {
-    position: sticky;
-    top: 90px;
-    height: calc(100vh - 100px);
-    min-height: 620px;
-    max-height: 900px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.journey-heading {
-    text-align: center;
-    margin-bottom: 30px;
-}
 
 .eyebrow {
     color: #a78bfa;
     font-size: 12px;
     letter-spacing: 3px;
     margin-bottom: 12px;
+}
+
+.journey-section {
+    padding: 130px 6% 120px;
+    position: relative;
+}
+
+.journey-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.journey-heading {
+    max-width: 760px;
+    margin: 0 auto 34px;
+    text-align: center;
 }
 
 .journey-heading h2,
@@ -401,133 +394,586 @@ footer p {
     line-height: 1.7;
 }
 
-.journey-window {
-    position: relative;
-    width: 100%;
-    height: min(52vh, 500px);
-    min-height: 360px;
-    overflow: hidden;
-    border: 1px solid rgba(167, 139, 250, 0.18);
-    border-radius: 24px;
-    background:
-        radial-gradient(circle at 50% 50%, rgba(124, 58, 237, 0.12), transparent 50%),
-        rgba(255, 255, 255, 0.025);
-}
-
-.journey-track {
-    position: relative;
-    display: flex;
-    width: 300%;
-    height: 100%;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1px);
-    background-size: 55px 55px;
-}
-
-.journey-stop {
-    flex: 0 0 33.333333%;
-    display: flex;
+.mission-hud {
+    display: grid;
+    grid-template-columns: minmax(210px, auto) minmax(100px, 1fr) auto;
     align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    position: relative;
-    gap: 8px;
+    gap: 24px;
+    max-width: 1050px;
+    margin: 0 auto 18px;
+    padding: 16px 20px;
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    border-radius: 14px;
+    background: rgba(12, 14, 35, 0.78);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16);
 }
 
-.journey-stop::before {
-    content: "";
-    position: absolute;
-    width: min(65%, 400px);
-    aspect-ratio: 1;
-    border: 1px solid rgba(167, 139, 250, 0.16);
-    border-radius: 50%;
-}
-
-.journey-planet {
-    z-index: 1;
-    width: clamp(130px, 19vw, 230px);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    box-shadow: inset -35px -25px 50px rgba(0, 0, 0, 0.6), 0 0 55px rgba(139, 92, 246, 0.22);
-}
-
-.journey-mars {
-    background: radial-gradient(circle at 32% 28%, #e58b58, #a9442c 45%, #260b08 85%);
-}
-
-.journey-jupiter {
-    background: repeating-linear-gradient(0deg, #d9b38c 0 17px, #a87552 18px 30px, #f0d0a8 31px 43px);
-}
-
-.journey-saturn {
-    position: relative;
-    background: repeating-linear-gradient(0deg, #e8d09a 0 15px, #c6a970 16px 27px, #f0dcae 28px 40px);
-}
-
-.journey-saturn::after {
-    content: "";
-    position: absolute;
-    width: 145%;
-    height: 34%;
-    left: -22%;
-    top: 34%;
-    border: 8px solid rgba(196, 181, 253, 0.55);
-    border-radius: 50%;
-    transform: rotate(-20deg);
-}
-
-.journey-stop p {
-    z-index: 1;
-    color: #a78bfa;
-    font-size: 11px;
-    letter-spacing: 3px;
-}
-
-.journey-stop h3 {
-    z-index: 1;
-    font-size: 28px;
-}
-
-.journey-ship {
-    position: absolute;
-    z-index: 2;
-    left: 8%;
-    top: 18%;
-    font-size: 34px;
-    filter: drop-shadow(0 0 12px rgba(167, 139, 250, 0.8));
-}
-
-.journey-readout {
+.mission-hud-copy {
     display: flex;
-    align-items: baseline;
-    justify-content: center;
-    flex-wrap: wrap;
-    column-gap: 14px;
-    row-gap: 4px;
-    padding: 20px 10px 8px;
+    flex-direction: column;
+    gap: 5px;
 }
 
-.journey-readout span {
-    color: #a78bfa;
+.hud-kicker {
+    color: #8d95aa;
     font-size: 10px;
     letter-spacing: 2px;
 }
 
-.journey-readout strong {
-    font-size: 20px;
-}
-
-.journey-readout p {
-    flex-basis: 100%;
-    text-align: center;
-    color: #aeb5c7;
+.mission-hud-copy strong {
     font-size: 14px;
 }
 
-.journey-hint {
-    text-align: center;
-    color: #858da3;
+.hud-divider {
+    color: #8b5cf6;
+    padding: 0 5px;
+}
+
+.mission-progress {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.mission-progress span {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #7c3aed, #c4b5fd);
+    box-shadow: 0 0 18px rgba(167, 139, 250, 0.7);
+}
+
+.mission-reset {
+    padding: 8px 11px;
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #c4b5fd;
+    cursor: pointer;
+    font: inherit;
     font-size: 12px;
-    margin-top: 8px;
+}
+
+.mission-reset:hover {
+    background: rgba(124, 58, 237, 0.2);
+}
+
+.solar-game {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.75fr);
+    max-width: 1250px;
+    min-height: 620px;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    border-radius: 24px;
+    background: rgba(9, 12, 30, 0.76);
+    box-shadow: 0 35px 100px rgba(0, 0, 0, 0.28), 0 0 70px rgba(124, 58, 237, 0.08);
+}
+
+.solar-map {
+    position: relative;
+    min-width: 0;
+    height: 620px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 50%, rgba(124, 58, 237, 0.1), transparent 56%),
+        #080b1b;
+    isolation: isolate;
+}
+
+.solar-map::after {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-right: 1px solid rgba(167, 139, 250, 0.16);
+    content: "";
+    pointer-events: none;
+}
+
+.map-starfield {
+    position: absolute;
+    inset: -20%;
+    opacity: 0.6;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.95) 1px, transparent 1.6px),
+        radial-gradient(circle, rgba(196, 181, 253, 0.8) 1px, transparent 1.8px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.55) 1px, transparent 2px);
+    background-size: 57px 57px, 91px 91px, 137px 137px;
+    background-position: 0 0, 23px 42px, 67px 18px;
+}
+
+.orbit-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--orbit-diameter);
+    aspect-ratio: 1;
+    border: 1px solid rgba(167, 139, 250, 0.14);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.solar-sun {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    width: 82px;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff4bd 0 12%, #ffb84d 38%, rgba(255, 128, 48, 0.25) 70%, transparent 72%);
+    box-shadow: 0 0 38px rgba(255, 170, 72, 0.62), 0 0 100px rgba(255, 132, 44, 0.26);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.solar-sun span {
+    width: 37px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff8cc, #ffc14f 65%, #fa7d38);
+    box-shadow: 0 0 30px rgba(255, 206, 110, 0.9);
+}
+
+.destination-planet {
+    position: absolute;
+    z-index: 4;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 52px;
+    padding: 6px 5px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: #d7d9e8;
+    cursor: pointer;
+    transform:
+        translate(-50%, -50%)
+        rotate(var(--planet-angle))
+        translateX(var(--orbit-radius))
+        rotate(var(--reverse-angle));
+    transition: color 0.2s, filter 0.2s;
+}
+
+.destination-planet:hover,
+.destination-planet.is-target {
+    z-index: 6;
+    color: white;
+    filter: drop-shadow(0 0 15px rgba(196, 181, 253, 0.85));
+}
+
+.destination-planet:focus-visible {
+    outline: 2px solid #c4b5fd;
+    outline-offset: 3px;
+}
+
+.planet-orb {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    transition: transform 0.35s;
+}
+
+.planet-globe {
+    position: relative;
+    width: 23px;
+    height: 23px;
+    display: block;
+    border-radius: 50%;
+    box-shadow: inset -7px -5px 9px rgba(0, 0, 0, 0.56), 0 0 16px var(--planet-glow, rgba(180, 170, 255, 0.4));
+}
+
+.planet-mercurius .planet-globe {
+    background: radial-gradient(circle at 32% 28%, #d2cdc4, #827c73 48%, #38343a 85%);
+    --planet-glow: rgba(202, 195, 183, 0.55);
+}
+
+.planet-venus .planet-globe {
+    background: repeating-linear-gradient(165deg, #f5d08a 0 4px, #d9a85c 5px 8px, #b97c3c 9px 11px);
+    --planet-glow: rgba(239, 184, 104, 0.6);
+}
+
+.planet-aarde .planet-globe {
+    background:
+        radial-gradient(ellipse at 32% 42%, #6dab57 0 13%, transparent 14%),
+        radial-gradient(ellipse at 67% 62%, #75ae5e 0 16%, transparent 17%),
+        radial-gradient(circle at 35% 30%, #71c8ff, #17649a 65%, #082f55);
+    --planet-glow: rgba(72, 164, 255, 0.7);
+}
+
+.planet-mars .planet-globe {
+    background: radial-gradient(circle at 32% 28%, #f0a36d, #b94a32 48%, #602519 88%);
+    --planet-glow: rgba(225, 95, 63, 0.65);
+}
+
+.planet-jupiter .planet-globe {
+    width: 34px;
+    height: 34px;
+    background: repeating-linear-gradient(0deg, #e8c99e 0 4px, #ad7656 5px 8px, #f1d8b7 9px 12px);
+    --planet-glow: rgba(231, 183, 134, 0.62);
+}
+
+.planet-saturnus .planet-globe {
+    width: 31px;
+    height: 31px;
+    background: repeating-linear-gradient(0deg, #eddda9 0 4px, #c6a970 5px 8px);
+    --planet-glow: rgba(231, 203, 141, 0.62);
+}
+
+.planet-saturnus .planet-orb::after,
+.planet-uranus .planet-orb::after {
+    position: absolute;
+    width: 42px;
+    height: 13px;
+    border: 2px solid rgba(240, 218, 174, 0.8);
+    border-radius: 50%;
+    content: "";
+    transform: rotate(-24deg);
+}
+
+.planet-uranus .planet-globe {
+    width: 27px;
+    height: 27px;
+    background: radial-gradient(circle at 30% 25%, #c8ffff, #54c6d0 55%, #247184);
+    --planet-glow: rgba(93, 224, 231, 0.65);
+}
+
+.planet-uranus .planet-orb::after {
+    width: 38px;
+    height: 12px;
+    border-color: rgba(133, 233, 239, 0.58);
+    transform: rotate(65deg);
+}
+
+.planet-neptunus .planet-globe {
+    width: 27px;
+    height: 27px;
+    background: radial-gradient(circle at 30% 25%, #93c9ff, #2d66d2 55%, #132f78);
+    --planet-glow: rgba(76, 134, 255, 0.75);
+}
+
+.destination-name {
+    padding: 2px 5px;
+    border-radius: 5px;
+    background: rgba(6, 8, 24, 0.72);
+    color: inherit;
+    font-size: 10px;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.visited-mark {
+    position: absolute;
+    top: 1px;
+    right: -1px;
+    width: 15px;
+    height: 15px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #080b1b;
+    border-radius: 50%;
+    background: #6ee7b7;
+    color: #06291e;
+    font-size: 9px;
+    font-weight: bold;
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+.destination-planet.is-visited .visited-mark {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.destination-planet.is-target .planet-orb {
+    box-shadow: 0 0 0 5px rgba(196, 181, 253, 0.13), 0 0 22px rgba(167, 139, 250, 0.6);
+}
+
+.mission-ship {
+    position: absolute;
+    z-index: 7;
+    top: 50%;
+    left: 50%;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 25px;
+    opacity: 0;
+    filter: drop-shadow(0 0 12px rgba(196, 181, 253, 0.8));
+    pointer-events: none;
+}
+
+.mission-ship.is-visible {
+    opacity: 1;
+}
+
+.map-coordinates {
+    position: absolute;
+    right: 17px;
+    bottom: 14px;
+    z-index: 2;
+    color: rgba(205, 200, 239, 0.52);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.map-coordinates span {
+    padding: 0 4px;
+    color: #a78bfa;
+}
+
+.planet-dossier {
+    min-width: 0;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(150deg, rgba(17, 20, 46, 0.96), rgba(9, 11, 26, 0.97));
+}
+
+.dossier-topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #a78bfa;
+    font-size: 9px;
+    letter-spacing: 1.6px;
+}
+
+.dossier-topline span:last-child {
+    color: #8189a2;
+    text-align: right;
+}
+
+.dossier-art {
+    position: relative;
+    height: 174px;
+    display: grid;
+    place-items: center;
+    margin: 12px 0 18px;
+    overflow: hidden;
+    border: 1px solid rgba(167, 139, 250, 0.12);
+    border-radius: 14px;
+    background:
+        radial-gradient(ellipse at center, rgba(124, 58, 237, 0.18), transparent 62%),
+        radial-gradient(circle, rgba(255, 255, 255, 0.45) 1px, transparent 1.5px);
+    background-size: auto, 33px 33px;
+}
+
+.dossier-planet {
+    position: relative;
+    z-index: 1;
+    width: 105px;
+    height: 105px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.22), transparent 70%);
+    box-shadow: 0 0 40px rgba(124, 58, 237, 0.25);
+}
+
+.dossier-planet span {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 28%, #b8a4ff, #5533a0 60%, #170d34);
+    box-shadow: inset -15px -10px 18px rgba(0, 0, 0, 0.62), 0 0 26px rgba(167, 139, 250, 0.42);
+}
+
+.dossier-art[data-planet="mercurius"] .dossier-planet span {
+    background: radial-gradient(circle at 30% 28%, #d2cdc4, #827c73 55%, #38343a);
+}
+
+.dossier-art[data-planet="venus"] .dossier-planet span {
+    background: repeating-linear-gradient(165deg, #f5d08a 0 8px, #d9a85c 9px 15px, #b97c3c 16px 22px);
+}
+
+.dossier-art[data-planet="aarde"] .dossier-planet span {
+    background:
+        radial-gradient(ellipse at 32% 42%, #6dab57 0 18%, transparent 19%),
+        radial-gradient(ellipse at 67% 62%, #75ae5e 0 17%, transparent 18%),
+        radial-gradient(circle at 35% 30%, #71c8ff, #17649a 65%, #082f55);
+}
+
+.dossier-art[data-planet="mars"] .dossier-planet span {
+    background: radial-gradient(circle at 32% 28%, #f0a36d, #b94a32 48%, #602519 88%);
+}
+
+.dossier-art[data-planet="jupiter"] .dossier-planet span {
+    background: repeating-linear-gradient(0deg, #e8c99e 0 8px, #ad7656 9px 15px, #f1d8b7 16px 22px);
+}
+
+.dossier-art[data-planet="saturnus"] .dossier-planet span {
+    background: repeating-linear-gradient(0deg, #eddda9 0 8px, #c6a970 9px 15px);
+}
+
+.dossier-art[data-planet="saturnus"] .dossier-orbit {
+    width: 124px;
+    height: 42px;
+    border-color: rgba(240, 218, 174, 0.78);
+    transform: rotate(-20deg);
+}
+
+.dossier-art[data-planet="uranus"] .dossier-planet span {
+    background: radial-gradient(circle at 30% 25%, #c8ffff, #54c6d0 55%, #247184);
+}
+
+.dossier-art[data-planet="uranus"] .dossier-orbit {
+    width: 115px;
+    height: 38px;
+    border-color: rgba(133, 233, 239, 0.65);
+    transform: rotate(65deg);
+}
+
+.dossier-art[data-planet="neptunus"] .dossier-planet span {
+    background: radial-gradient(circle at 30% 25%, #93c9ff, #2d66d2 55%, #132f78);
+}
+
+.dossier-orbit {
+    position: absolute;
+    width: 132px;
+    height: 49px;
+    border: 1px solid rgba(196, 181, 253, 0.4);
+    border-radius: 50%;
+    transform: rotate(-24deg);
+}
+
+.dossier-scanline {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(196, 181, 253, 0.7), transparent);
+    opacity: 0;
+}
+
+.dossier-type {
+    color: #a78bfa;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+.planet-dossier h3 {
+    margin-bottom: 8px;
+    font-size: clamp(27px, 3vw, 36px);
+}
+
+.dossier-description {
+    min-height: 66px;
+    color: #aeb5c7;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.planet-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin: 17px 0;
+}
+
+.planet-stats > div {
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.planet-stats span,
+.planet-stats strong {
+    display: block;
+}
+
+.planet-stats span {
+    margin-bottom: 5px;
+    color: #838ba2;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.planet-stats strong {
+    color: #e8e7f2;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.planet-fact {
+    padding: 12px 13px;
+    border-left: 2px solid #8b5cf6;
+    border-radius: 0 9px 9px 0;
+    background: rgba(124, 58, 237, 0.09);
+}
+
+.planet-fact span {
+    color: #c4b5fd;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+}
+
+.planet-fact p {
+    margin-top: 5px;
+    color: #c5c6d6;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.flight-controls {
+    display: grid;
+    grid-template-columns: 38px 1fr 38px;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+.flight-controls button {
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    border-radius: 10px;
+    background: rgba(124, 58, 237, 0.12);
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.flight-controls button:hover {
+    background: #7c3aed;
+    transform: translateY(-2px);
+}
+
+.flight-controls button:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+}
+
+.flight-controls span {
+    color: #9da4b9;
+    font-size: 10px;
+    text-align: center;
+}
+
+.black-hole-copy h2,
+.launch-copy h2 {
+    font-size: clamp(36px, 5vw, 64px);
 }
 
 /* =========================
@@ -569,10 +1015,36 @@ footer p {
     min-height: 480px;
     display: grid;
     place-items: center;
+    isolation: isolate;
+}
+
+.black-hole-scene::before {
+    position: absolute;
+    width: 82%;
+    height: 54%;
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    border-radius: 50%;
+    content: "";
+    transform: rotate(-18deg);
+    box-shadow: 0 0 55px rgba(124, 58, 237, 0.12);
+    pointer-events: none;
+}
+
+.black-hole-halo {
+    position: absolute;
+    z-index: 0;
+    width: min(78%, 390px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(97, 49, 194, 0.34), rgba(92, 48, 194, 0.12) 42%, transparent 72%);
+    filter: blur(12px);
+    opacity: 0.6;
+    pointer-events: none;
 }
 
 .black-hole {
     position: relative;
+    z-index: 2;
     width: clamp(180px, 24vw, 290px);
     aspect-ratio: 1;
     display: grid;
@@ -601,8 +1073,13 @@ footer p {
     box-shadow: 0 0 35px #080611, inset 0 0 25px #000;
 }
 
+.black-hole-section.is-warping .black-hole-core {
+    box-shadow: 0 0 60px rgba(167, 139, 250, 0.8), inset 0 0 28px #000;
+}
+
 .warp-star {
     position: absolute;
+    z-index: 1;
     width: 6px;
     height: 6px;
     border-radius: 50%;
@@ -615,6 +1092,75 @@ footer p {
 .warp-star-3 { bottom: 17%; left: 15%; }
 .warp-star-4 { bottom: 27%; right: 20%; }
 .warp-star-5 { top: 50%; left: 5%; }
+.warp-star-6 { top: 10%; right: 39%; width: 3px; height: 3px; }
+.warp-star-7 { bottom: 12%; right: 42%; width: 4px; height: 4px; }
+.warp-star-8 { top: 42%; right: 6%; width: 3px; height: 3px; }
+
+.warp-object {
+    position: absolute;
+    z-index: 3;
+    display: block;
+    transform-origin: center;
+    will-change: transform, opacity;
+}
+
+.warp-ship {
+    top: 17%;
+    left: 17%;
+    font-size: 34px;
+    filter: drop-shadow(0 0 10px rgba(196, 181, 253, 0.8));
+}
+
+.warp-satellite {
+    top: 19%;
+    right: 17%;
+    font-size: 30px;
+    filter: drop-shadow(0 0 9px rgba(147, 197, 253, 0.65));
+}
+
+.warp-planet {
+    width: 38px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    box-shadow: inset -9px -6px 12px rgba(0, 0, 0, 0.55), 0 0 20px var(--planet-glow);
+}
+
+.warp-earth {
+    top: 59%;
+    left: 16%;
+    background:
+        radial-gradient(ellipse at 30% 42%, #75bd65 0 15%, transparent 16%),
+        radial-gradient(ellipse at 68% 65%, #82c86a 0 17%, transparent 18%),
+        radial-gradient(circle at 34% 28%, #a5e5ff, #2680c1 58%, #12315d);
+    --planet-glow: rgba(72, 164, 255, 0.72);
+}
+
+.warp-mars {
+    top: 57%;
+    right: 14%;
+    width: 25px;
+    background: radial-gradient(circle at 32% 28%, #ffc18f, #d45d42 50%, #642821);
+    --planet-glow: rgba(225, 95, 63, 0.7);
+}
+
+.warp-ice {
+    bottom: 14%;
+    left: 48%;
+    width: 20px;
+    background: radial-gradient(circle at 30% 25%, #d7ffff, #54c6d0 55%, #247184);
+    --planet-glow: rgba(93, 224, 231, 0.7);
+}
+
+.warp-asteroid {
+    top: 26%;
+    right: 35%;
+    width: 24px;
+    height: 18px;
+    border-radius: 42% 58% 36% 64%;
+    background: linear-gradient(145deg, #d1bd9b, #75634e 62%, #3b3540);
+    box-shadow: inset -5px -3px 6px rgba(0, 0, 0, 0.45), 0 0 12px rgba(205, 179, 144, 0.4);
+    clip-path: polygon(20% 0, 82% 10%, 100% 52%, 72% 100%, 12% 86%, 0 35%);
+}
 
 /* =========================
    LANCERING
@@ -856,6 +1402,70 @@ footer p {
     }
 }
 
+@media (max-width: 1000px) {
+    .solar-game {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .solar-map {
+        height: min(68vw, 620px);
+        min-height: 480px;
+    }
+
+    .planet-dossier {
+        display: grid;
+        grid-template-columns: 180px minmax(0, 1fr);
+        column-gap: 22px;
+        padding: 22px;
+    }
+
+    .dossier-topline,
+    .dossier-art {
+        grid-column: 1;
+    }
+
+    .dossier-art {
+        height: 165px;
+        margin: 14px 0 0;
+        grid-row: 2 / span 4;
+    }
+
+    .dossier-type,
+    .planet-dossier h3,
+    .dossier-description,
+    .planet-stats,
+    .planet-fact,
+    .flight-controls {
+        grid-column: 2;
+    }
+
+    .dossier-type {
+        grid-row: 1;
+    }
+
+    .planet-dossier h3 {
+        grid-row: 2;
+    }
+
+    .dossier-description {
+        grid-row: 3;
+    }
+
+    .planet-stats {
+        grid-row: 4;
+        margin: 8px 0;
+    }
+
+    .planet-fact {
+        grid-row: 5;
+    }
+
+    .flight-controls {
+        grid-row: 6;
+        margin-top: 12px;
+    }
+}
+
 /* =========================
    MOBIEL
 ========================= */
@@ -994,28 +1604,102 @@ footer p {
     }
 
     .journey-section {
-        min-height: 250vh;
-        padding: 100px 5% 0;
+        padding: 105px 5% 85px;
     }
 
-    .journey-inner {
-        top: 75px;
-        height: calc(100vh - 85px);
-        min-height: 560px;
+    .journey-heading {
+        margin-bottom: 24px;
     }
 
-    .journey-window {
-        min-height: 320px;
-        height: 44vh;
+    .journey-heading > p:last-child {
+        font-size: 14px;
     }
 
-    .journey-stop::before {
-        width: 78%;
+    .mission-hud {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+        padding: 13px;
     }
 
-    .journey-ship {
-        font-size: 28px;
-        top: 13%;
+    .mission-progress {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .mission-reset {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .solar-map {
+        height: 440px;
+        min-height: 0;
+    }
+
+    .orbit-ring {
+        width: calc(var(--mobile-orbit-diameter) * var(--mobile-orbit-scale, 1));
+    }
+
+    .destination-planet {
+        transform:
+            translate(-50%, -50%)
+            rotate(var(--planet-angle))
+            translateX(calc(var(--mobile-orbit-radius) * var(--mobile-orbit-scale, 1)))
+            rotate(var(--reverse-angle));
+    }
+
+    .solar-sun {
+        width: 68px;
+    }
+
+    .solar-sun span {
+        width: 31px;
+        height: 31px;
+    }
+
+    .mission-ship {
+        width: 32px;
+        height: 32px;
+        font-size: 22px;
+    }
+
+    .planet-dossier {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 20px;
+    }
+
+    .dossier-topline,
+    .dossier-art,
+    .dossier-type,
+    .planet-dossier h3,
+    .dossier-description,
+    .planet-stats,
+    .planet-fact,
+    .flight-controls {
+        grid-column: 1;
+    }
+
+    .dossier-topline {
+        grid-row: auto;
+    }
+
+    .dossier-art {
+        grid-row: auto;
+        height: 150px;
+        margin: 12px 0 16px;
+    }
+
+    .dossier-type,
+    .planet-dossier h3,
+    .dossier-description,
+    .planet-stats,
+    .planet-fact,
+    .flight-controls {
+        grid-row: auto;
+    }
+
+    .planet-stats {
+        margin: 15px 0;
     }
 
     .black-hole-section,
@@ -1085,32 +1769,49 @@ footer p {
         font-size: 48px;
     }
 
-    .journey-section {
-        min-height: 230vh;
+    .solar-map {
+        height: 390px;
+        --mobile-orbit-scale: 0.85;
     }
 
-    .journey-inner {
-        min-height: 540px;
+    .destination-planet {
+        min-width: 43px;
+        gap: 2px;
+        padding: 4px 2px;
+    }
+
+    .planet-orb {
+        width: 29px;
+        height: 29px;
+    }
+
+    .planet-globe {
+        width: 19px;
+        height: 19px;
+    }
+
+    .planet-jupiter .planet-globe {
+        width: 29px;
+        height: 29px;
+    }
+
+    .planet-saturnus .planet-globe {
+        width: 27px;
+        height: 27px;
+    }
+
+    .planet-uranus .planet-globe,
+    .planet-neptunus .planet-globe {
+        width: 23px;
+        height: 23px;
+    }
+
+    .destination-name {
+        font-size: 8px;
     }
 
     .journey-heading h2 {
         font-size: 34px;
-    }
-
-    .journey-heading > p:last-child {
-        font-size: 14px;
-    }
-
-    .journey-window {
-        min-height: 280px;
-    }
-
-    .journey-stop h3 {
-        font-size: 22px;
-    }
-
-    .journey-readout p {
-        font-size: 12px;
     }
 
     .black-hole-scene {
@@ -1123,6 +1824,12 @@ footer p {
 
     .lesson-card {
         padding: 22px;
+    }
+}
+
+@media (max-width: 360px) {
+    .solar-map {
+        --mobile-orbit-scale: 0.65;
     }
 }
 
@@ -1139,45 +1846,8 @@ footer p {
         scroll-behavior: auto;
     }
 
-    .journey-section {
-        min-height: 0;
-        padding: 100px 6%;
-    }
-
-    .journey-inner {
-        position: static;
-        top: auto;
-        height: auto;
-        min-height: 0;
-        max-height: none;
-        overflow: visible;
-    }
-
-    .journey-window {
-        height: auto;
-        min-height: 0;
-        overflow: visible;
-        border: 0;
-        background: none;
-    }
-
-    .journey-track {
-        width: 100%;
-        display: grid;
-        gap: 16px;
-        background: none;
-    }
-
-    .journey-stop {
-        min-height: 260px;
-        border: 1px solid rgba(167, 139, 250, 0.18);
-        border-radius: 20px;
-        background: rgba(255, 255, 255, 0.025);
-    }
-
-    .journey-ship,
-    .journey-hint {
-        display: none;
+    .mission-progress span {
+        transition: none;
     }
 }
 
